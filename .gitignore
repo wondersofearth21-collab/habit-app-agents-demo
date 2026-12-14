@@ -1,3 +1,4 @@
 .mcp.json
 *.png
 .serena/
+.claude/

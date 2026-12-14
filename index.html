@@ -1,17 +1,30 @@
 <!doctype html>
-<html><head><title>habits</title>
-<style>
-body { font-family: Times New Roman; background: #ff0; color: #333; }
-h1 { color: red; font-size: 50px; text-align: center }
-#list li { border: 3px dashed blue; margin: 2px; padding: 15px 2px; background: #0f0 }
-button { background: purple; color: yellow; font-size: 9px }
-input { width: 60px }
-#best { font-style: italic; color: #999 }
-</style></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Habits</title>
+<link rel="stylesheet" href="src/styles.css">
+</head>
 <body>
-<h1>MY HABITS!!!</h1>
-<input id="name" placeholder="habit"> <button id="add">ADD</button>
-<ul id="list"></ul>
-<p id="best"></p>
+<main class="app">
+  <header class="masthead">
+    <p class="date" id="date"></p>
+    <h1>Today</h1>
+    <p class="progress" id="progress" aria-live="polite"></p>
+  </header>
+
+  <ul id="list" class="habits" aria-label="Habits"></ul>
+
+  <form class="add" id="add-form" autocomplete="off">
+    <label class="visually-hidden" for="name">New habit</label>
+    <input id="name" placeholder="Add a habit, e.g. Meditate 10 minutes">
+    <button id="add" type="submit">Add habit</button>
+  </form>
+
+  <p id="best" class="best"></p>
+</main>
 <script type="module" src="src/app.js"></script>
-</body></html>
+</body>
+</html>
