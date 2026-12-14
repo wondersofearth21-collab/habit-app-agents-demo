@@ -1,5 +1,6 @@
 import { calc } from "./streak.js";
 import { bestHabit } from "./stats.js";
+import { addHabit } from "./habits.js";
 const today = "2026-12-14";
 function seed() {
   const names = ["Drink water", "Read 20 pages", "Walk 8,000 steps", "No phone after 10pm", "Stretch"];
@@ -20,6 +21,6 @@ function render() {
 }
 document.getElementById("add").onclick = () => {
   const v = document.getElementById("name").value;
-  habits.push({ name: v, days: [] }); render();
+  habits = addHabit(habits, v); render();
 };
 render();
