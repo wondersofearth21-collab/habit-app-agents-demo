@@ -1,13 +1,13 @@
 import { calc } from "./streak.js";
 import { bestHabit } from "./stats.js";
-import { addHabit } from "./habits.js";
+import { addHabit, toggleDay, loadHabits, saveHabits } from "./habits.js";
 const today = "2026-12-14";
 function seed() {
   const names = ["Drink water", "Read 20 pages", "Walk 8,000 steps", "No phone after 10pm", "Stretch"];
   return names.map((name, i) => ({ name, days: Array.from({ length: 1200 }, (_, k) => {
     const d = new Date(today); d.setDate(d.getDate() - (k % (3 + i))); return d.toISOString().slice(0, 10); }) }));
 }
-let habits = seed();
+let habits = loadHabits(localStorage, seed);
 
 const CHECK = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
 
@@ -43,7 +43,7 @@ function render() {
     li.querySelector(".habit-name").textContent = h.name;
     const btn = li.querySelector(".check");
     btn.setAttribute("aria-label", done ? `${h.name}: done today` : `Mark ${h.name} done for today`);
-    btn.onclick = () => { if (!set.has(today)) { h.days.push(today); render(); } };
+    btn.onclick = () => { habits = habits.map(x => x === h ? toggleDay(h, today) : x); saveHabits(localStorage, habits); render(); };
 
     const ol = li.querySelector(".week");
     ol.setAttribute("aria-label", `Last 7 days: ${week.filter(d => set.has(d)).length} of 7 done`);
@@ -85,7 +85,7 @@ document.getElementById("add-form").onsubmit = e => {
   const input = document.getElementById("name");
   const before = habits;
   habits = addHabit(habits, input.value);
-  if (habits !== before) input.value = "";
+  if (habits !== before) { input.value = ""; saveHabits(localStorage, habits); }
   input.focus();
   render();
 };
