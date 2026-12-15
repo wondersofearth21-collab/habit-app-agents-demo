@@ -12,6 +12,12 @@ test("loadHabits falls back when nothing is saved", () => assert.deepEqual(loadH
 test("loadHabits falls back on corrupt data", () => {
   const s = memStore(); s.setItem("habits", "{not json"); assert.deepEqual(loadHabits(s, () => ["seed"]), ["seed"]);
 });
+test("loadHabits falls back on valid JSON with the wrong shape", () => {
+  for (const bad of [[null], [1], [{ name: "x" }], [{ name: 5, days: [] }], [{ name: "x", days: "no" }], [{ name: "ok", days: [] }, null], {}, "str"]) {
+    const s = memStore(); s.setItem("habits", JSON.stringify(bad));
+    assert.deepEqual(loadHabits(s, () => ["seed"]), ["seed"], JSON.stringify(bad));
+  }
+});
 test("saved habits round-trip", () => {
   const s = memStore(), h = [{ name: "Read", days: ["2026-12-14"] }];
   saveHabits(s, h); assert.deepEqual(loadHabits(s, () => []), h);

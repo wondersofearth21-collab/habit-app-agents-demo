@@ -14,7 +14,7 @@ const KEY = "habits";
 export function loadHabits(storage, fallback) {
   try {
     const saved = JSON.parse(storage.getItem(KEY));
-    if (Array.isArray(saved)) return saved;
+    if (Array.isArray(saved) && saved.every(h => typeof h?.name === "string" && Array.isArray(h.days))) return saved;
   } catch {}
   return fallback();
 }
